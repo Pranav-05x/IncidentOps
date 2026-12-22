@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@layer base {
+  body {
+    @apply bg-[#f5f7fb] text-slate-600 text-sm;
+    font-family: "Inter Variable", sans-serif;
+  }
+  h1,
+  h2,
+  b,
+  strong,
+  dd {
+    @apply text-slate-900 font-semibold;
+  }
+  h1 {
+    @apply text-2xl tracking-tight font-bold;
+  }
+  h2 {
+    @apply text-lg tracking-tight;
+  }
+  strong {
+    @apply block text-3xl mt-2 tracking-tight;
+  }
+  small,
+  dt {
+    @apply block text-xs text-slate-500 mt-1 font-normal;
+  }
+  p {
+    @apply whitespace-pre-wrap;
+  }
+  button,
+  a {
+    @apply cursor-pointer transition-colors;
+  }
+  button:disabled {
+    @apply opacity-45 cursor-default;
+  }
+  svg {
+    @apply size-5 shrink-0;
+  }
+  label {
+    @apply block font-medium text-slate-700;
+  }
+  input,
+  select,
+  textarea {
+    @apply block w-full bg-white border border-slate-300 rounded-lg py-2.5 px-3 mt-1.5 font-normal text-sm focus:outline-indigo-500;
+  }
+  table {
+    @apply text-left w-full whitespace-nowrap;
+  }
+  th {
+    @apply text-xs bg-slate-50 text-slate-500 font-medium p-3;
+  }
+  td {
+    @apply p-3 border-b border-slate-100 max-w-xs truncate;
+  }
+  td:first-child {
+    @apply whitespace-normal min-w-48 text-slate-800;
+  }
+  tbody tr:hover {
+    @apply bg-slate-50;
+  }
+}
+@layer components {
+  .shell {
+    @apply flex min-h-screen;
+  }
+  aside {
+    @apply bg-[#101c34] text-white sticky top-0 w-60 h-screen p-4 py-6 hidden md:flex flex-col shrink-0;
+  }
+  aside a,
+  aside button {
+    @apply flex items-center gap-3 rounded-lg py-3 px-3 w-full text-slate-300 font-medium hover:bg-white/10 hover:text-white;
+  }
+  aside button[aria-label] {
+    width: auto;
+  }
+  aside a.active {
+    @apply bg-indigo-600 text-white;
+  }
+  aside small {
+    @apply text-slate-300;
+  }
+  nav {
+    @apply grid gap-2;
+  }
+  .logo {
+    @apply bg-indigo-600 text-white rounded-xl p-2 size-10 ml-1;
+  }
+  .avatar {
+    @apply size-8 flex shrink-0 items-center justify-center bg-indigo-100 text-indigo-800 rounded-full font-semibold;
+  }
+  .top {
+    @apply bg-white border-b border-slate-200 flex items-center gap-4 px-5 lg:px-9 h-16 font-medium;
+  }
+  .panel {
+    @apply rounded-2xl bg-white border border-slate-200 shadow-xs p-5 lg:p-6 min-w-0;
+    overflow-wrap: anywhere;
+  }
+  .primary,
+  .secondary {
+    @apply inline-flex justify-center items-center gap-2 rounded-lg px-4 py-2.5 font-semibold shadow-xs;
+  }
+  .primary {
+    @apply bg-indigo-600 hover:bg-indigo-700 text-white;
+  }
+  .secondary {
+    @apply bg-white border border-slate-200 hover:bg-slate-50;
+  }
+  .link,
+  footer button {
+    @apply text-indigo-600 font-semibold hover:underline;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap;
+  }
+  .badge:before {
+    content: "";
+    @apply size-1.5 rounded-full bg-current;
+  }
+  .Critical {
+    @apply bg-rose-50 text-rose-700;
+  }
+  .High {
+    @apply bg-orange-50 text-orange-700;
+  }
+  .Medium,
+  .InProgress {
+    @apply bg-amber-50 text-amber-800;
+  }
+  .Low,
+  .Open {
+    @apply bg-blue-50 text-blue-700;
+  }
+  .Resolved {
+    @apply bg-emerald-50 text-emerald-700;
+  }
+  @media (min-width: 48rem) {
+    .compact aside {
+      width: 80px;
+    }
+    .compact aside span {
+      display: none;
+    }
+    .compact aside > div:first-child {
+      font-size: 0;
+      gap: 0;
+    }
+    .compact aside a {
+      padding-inline: 8px;
+      justify-content: center;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .shown aside {
+      @apply flex fixed z-10;
+      box-shadow: 0 0 0 100vw #101c3477;
+    }
+  }
+}

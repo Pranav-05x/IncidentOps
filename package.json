@@ -1,0 +1,24 @@
+{
+  "name": "incidentops",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "concurrently -k \"node server/src/preview.js\" \"npm run dev -w client\"",
+    "smoke": "node smoke.mjs",
+    "dev": "concurrently -k \"npm run dev -w server\" \"npm run dev -w client\"",
+    "test": "npm test -w server",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "seed": "npm run seed -w server"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "concurrently": "^9",
+    "prettier": "^3",
+    "playwright-core": "^1"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ]
+}
