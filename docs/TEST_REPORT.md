@@ -4,7 +4,7 @@ Executed on Windows with Node 24.13.0, npm 11.19.1 and disposable MongoDB 7.0.24
 
 ## API
 
-On 22 December 2026 the final npm test run used Vitest 4.1.12 and Supertest. Two suites passed, 18 tests passed, zero failures, 8.35 seconds.
+On 22 December 2026 the final npm test run used Vitest 4.1.12 and Supertest. Two suites passed, 18 tests passed, zero failures, 11.45 seconds.
 
 | Case | Verified result |
 |---|---|
@@ -32,6 +32,8 @@ On 22 December 2026 the final npm test run used Vitest 4.1.12 and Supertest. Two
 npm run build passed with Vite 7.3.8. Final JavaScript bundles measured 331.36 kB and 346.36 kB before compression. npm run smoke passed in installed headless Chrome using the production client, local Express and isolated MongoDB. It covered registration, creation, editing, notes, investigation, resolution, reopening, dashboard, mobile width at 390 pixels, search, cancel and confirm deletion, profile, logout, login, seeded data, page two, critical filtering and clearing filters. The screenshot in this directory comes from that workflow.
 
 ## Findings and fixes
+
+- Port 4000 was occupied during the final check. The browser test now accepts optional port and build directory overrides. Express rejected the first isolated build under a hidden cache directory. Rebuilding under a non-hidden directory and running on ports 14000 and 15173 passed. The default production build also passed separately.
 
 - The first immediate restart check recovered an Open incident after the API acknowledged In Progress. The persistent connection now requests journal acknowledgement. The new restart regression passed using that connection configuration.
 - The December 22 production build and Chrome smoke run passed. Chrome captured the [dashboard](dashboard.png), [list](incidents.png) and [resolution](resolution.png) from local test accounts.

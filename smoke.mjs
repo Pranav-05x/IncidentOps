@@ -8,15 +8,19 @@ import { createApp } from "./server/src/app.js";
 import { randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 process.env.JWT_SECRET = randomUUID();
+const apiPort = Number(process.env.SMOKE_API_PORT || 4000);
+const uiPort = Number(process.env.SMOKE_UI_PORT || 5173);
+process.env.CLIENT_ORIGIN = "http://localhost:" + uiPort;
+const dist = resolve("client", process.env.SMOKE_DIST || "dist");
 const mongo = await MongoMemoryServer.create();
 let browser, server, ui;
 try {
   await mongoose.connect(mongo.getUri());
-  server = createApp().listen(4000, "localhost");
+  server = createApp().listen(apiPort, "localhost");
   ui = express()
-    .use(express.static("client/dist"))
-    .use((req, res) => res.sendFile(resolve("client/dist/index.html")))
-    .listen(5173, "localhost");
+    .use(express.static(dist))
+    .use((req, res) => res.sendFile(resolve(dist, "index.html")))
+    .listen(uiPort, "localhost");
   browser = await chromium.launch({
     channel: "chrome",
     headless: true,
@@ -34,7 +38,7 @@ try {
     await fill("password", password);
   }
   p.on("requestfailed", (r) => console.log(r.url(), r.failure()));
-  await p.goto("http://localhost:5173/register", { waitUntil: "commit" });
+  await p.goto(process.env.CLIENT_ORIGIN + "/register", { waitUntil: "commit" });
   await fill("name", "Morgan");
   await login();
   await p.locator("form button").click();

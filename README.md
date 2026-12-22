@@ -6,6 +6,23 @@ A MERN workspace for reporting outages, investigating failures and tracking reco
 
 [Browse incidents](docs/incidents.png) · [Resolved incident with timeline](docs/resolution.png) · [Verification report](docs/TEST_REPORT.md)
 
+## Features and functionality
+
+- Register and sign in to a private incident workspace. Sign out to revoke existing sessions.
+- Report an outage with its affected service, severity and description. Edit the report or confirm permanent deletion.
+- Investigate an incident, record findings, resolve with a required note and reopen while retaining the timeline.
+- Search by reference or title, combine filters, sort by date or severity and page through results.
+- Review status counts, severity distribution, critical incidents, average resolution time and recent reports on the dashboard.
+
+## Technologies used
+
+| Layer | Tools |
+|---|---|
+| Web client | JavaScript, React, Vite, React Router, Axios, Tailwind CSS, Recharts, Lucide |
+| API | Node.js, Express, Zod, bcrypt, JWT, Helmet, CORS, express-rate-limit |
+| Data | MongoDB and Mongoose |
+| Verification | Vitest, Supertest, MongoDB Memory Server and Playwright with Chrome |
+
 ## Try it locally
 
 Use Node.js 24 and npm 11. Run commands from the repository root. On Windows use npm.cmd if PowerShell blocks npm.ps1.
@@ -97,7 +114,9 @@ The only allowed cycle is Open → In Progress → Resolved → Open. Reopening 
 
 ## Verification
 
-Stop running dev servers first. Run `npm test` for Vitest and Supertest with disposable MongoDB, `npm run build` for client/dist and `npm run smoke` for the built client with installed Google Chrome, default local API URL and ports 4000 and 5173 free. Smoke testing regenerates docs/dashboard.png. See [test report](docs/TEST_REPORT.md).
+On December 22, 2026, all 18 automated tests passed, including the MongoDB restart test. The production build and Chrome workflow also passed. See the [verification report](docs/TEST_REPORT.md).
+
+Run `npm test` for the API and persistence tests. For browser verification, install Google Chrome, use the default local API URL and free ports 4000 and 5173. Run `npm run build` followed by `npm run smoke`. The browser test uses disposable data and regenerates all three screenshots.
 
 ## Deployment checklist
 
@@ -110,6 +129,10 @@ Stop running dev servers first. Run `npm test` for Vitest and Supertest with dis
 
 Records are private per user. Profile is read-only. Tokens in session storage remain exposed to scripts running in the origin. Logout revokes all sessions when the API is reachable. Rate limiting is per server process. Embedded history grows with use, and substring queries and large page offsets can become expensive. Consider a hardened cookie design with CSRF controls, per-device sessions, team roles, history archival and indexed search as requirements grow.
 
-## Learning and AI development experience
+## AI development experience — Code0 pending
 
-Start with [project explanation](docs/PROJECT_EXPLANATION.md), [file guide](docs/FILE_GUIDE.md) and [interview questions](docs/INTERVIEW_PREPARATION.md). For genuine Code0 sessions, record the task, exact prompt, suggestion, acceptance decision, independent check, outcome and screenshot in the [five blank templates](docs/CODE0_USAGE.md). No Code0 activity is claimed.
+The required 3–5 Code0 activities are pending. The [activity log](docs/CODE0_USAGE.md) reserves space for each task, the assistance received, the developer's decision, independent verification and the outcome. The project test results above do not establish Code0 usage.
+
+## Further reading
+
+See the [project explanation](docs/PROJECT_EXPLANATION.md), [file guide](docs/FILE_GUIDE.md) and [interview questions](docs/INTERVIEW_PREPARATION.md).
