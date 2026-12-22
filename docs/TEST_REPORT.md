@@ -4,7 +4,7 @@ Executed on Windows with Node 24.13.0, npm 11.19.1 and disposable MongoDB 7.0.24
 
 ## API
 
-On 22 December 2026 the final npm test run used Vitest 4.1.12 and Supertest. Two suites passed, 18 tests passed, zero failures, 11.45 seconds.
+On 22 December 2026 Codex ran npm.cmd test with Vitest 4.1.12 and Supertest. Two suites passed, 19 tests passed, zero failures, 7.87 seconds.
 
 | Case | Verified result |
 |---|---|
@@ -25,6 +25,7 @@ On 22 December 2026 the final npm test run used Vitest 4.1.12 and Supertest. Two
 | Deletion | Subsequent GET returns 404 |
 | Metrics | Owner count, severity, status and exact resolution duration match |
 | Concurrent saves | Stale document raises VersionError |
+| Unchanged edit | PATCH and subsequent GET preserve history. The stored updatedAt timestamp stays unchanged. |
 | MongoDB restart | Reauthenticated and recovered In Progress status and both history events after stopping and restarting WiredTiger using the same files |
 
 ## Build and browser
@@ -32,6 +33,8 @@ On 22 December 2026 the final npm test run used Vitest 4.1.12 and Supertest. Two
 npm run build passed with Vite 7.3.8. Final JavaScript bundles measured 331.36 kB and 346.36 kB before compression. npm run smoke passed in installed headless Chrome using the production client, local Express and isolated MongoDB. It covered registration, creation, editing, notes, investigation, resolution, reopening, dashboard, mobile width at 390 pixels, search, cancel and confirm deletion, profile, logout, login, seeded data, page two, critical filtering and clearing filters. The screenshot in this directory comes from that workflow.
 
 ## Findings and fixes
+
+- CodeZero's [initial attempt](CODE0_USAGE.md) executed zero suite tests because Windows blocked temporary directory creation. In a separate session, Codex reproduced an extra “Details updated” event with the new regression test. Checking isModified() before recording history fixed the failure.
 
 - Port 4000 was occupied during the final check. The browser test now accepts optional port and build directory overrides. Express rejected the first isolated build under a hidden cache directory. Rebuilding under a non-hidden directory and running on ports 14000 and 15173 passed. The default production build also passed separately.
 

@@ -106,6 +106,15 @@ it("checks IDs and pages", async () => {
   await call("get", base + "/bad").expect(400);
   await call("get").query({ page: 0 }).expect(400);
 });
+it("preserves activity history on unchanged edits", async () => {
+  const original = await create();
+  const path = base + "/" + original._id;
+  const edited = await call("patch", path).send(fields).expect(200);
+  const stored = await call("get", path).expect(200);
+  expect(stored.body.data.history).toEqual(original.history);
+  expect(edited.body.data.history).toEqual(original.history);
+  expect(stored.body.data.updatedAt).toBe(original.updatedAt);
+});
 it("updates and appends notes", async () => {
   const path = base + "/" + (await create())._id;
   await call("patch", path).send({ service: "Auth" }).expect(200);

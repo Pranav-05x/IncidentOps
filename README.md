@@ -114,7 +114,7 @@ The only allowed cycle is Open → In Progress → Resolved → Open. Reopening 
 
 ## Verification
 
-On December 22, 2026, all 18 automated tests passed, including the MongoDB restart test. The production build and Chrome workflow also passed. See the [verification report](docs/TEST_REPORT.md).
+On December 22, 2026, all 19 automated tests passed, including MongoDB restart and unchanged-edit regression tests. The production build and Chrome workflow also passed. See the [verification report](docs/TEST_REPORT.md).
 
 Run `npm test` for the API and persistence tests. For browser verification, install Google Chrome, use the default local API URL and free ports 4000 and 5173. Run `npm run build` followed by `npm run smoke`. The browser test uses disposable data and regenerates all three screenshots.
 
@@ -129,9 +129,15 @@ Run `npm test` for the API and persistence tests. For browser verification, inst
 
 Records are private per user. Profile is read-only. Tokens in session storage remain exposed to scripts running in the origin. Logout revokes all sessions when the API is reachable. Rate limiting is per server process. Embedded history grows with use, and substring queries and large page offsets can become expensive. Consider a hardened cookie design with CSRF controls, per-device sessions, team roles, history archival and indexed search as requirements grow.
 
-## AI development experience — Code0 pending
+## AI development experience — Code0
 
-The required 3–5 Code0 activities are pending. The [activity log](docs/CODE0_USAGE.md) reserves space for each task, the assistance received, the developer's decision, independent verification and the outcome. The project test results above do not establish Code0 usage.
+I used the Code-Zero agent in VS Code with Codex as the AI provider for three tasks.
+
+1. **Authentication analysis.** CodeZero [traced the sign-in workflow](docs/code0-screenshots/01-auth-react-forms.png) and identified token exposure risks, missing email verification and missing password recovery.
+2. **Incident review.** CodeZero [identified five issues](docs/code0-screenshots/02-review-findings.png) and confirmed pagination coercion and misleading history entries with isolated Node.js checks.
+3. **Bug fix and regression test design.** CodeZero proposed checking Mongoose change tracking before recording an edit. Its [isolated checks](docs/code0-screenshots/03-change-detection.png) distinguished unchanged values from real edits. Windows permissions blocked edits and suite execution in that session.
+
+In a separate session, Codex reproduced the failure with a regression test, implemented the guard and verified the fix. The [activity log and six screenshots](docs/CODE0_USAGE.md) describe each contribution and the remaining findings.
 
 ## Further reading
 

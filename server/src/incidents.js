@@ -26,6 +26,9 @@ incidents.patch("/:id", async ({ item, body }, res) => {
       .refine((value) => Object.keys(value).length > 0)
       .parse(body),
   );
+  if (!item.isModified()) {
+    return res.json({ data: item });
+  }
   item.history.push({ actor: item.owner, action: "Details updated" });
   res.json({ data: await item.save() });
 });
